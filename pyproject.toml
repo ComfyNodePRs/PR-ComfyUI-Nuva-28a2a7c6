@@ -1,0 +1,35 @@
+[project]
+name = "comfyui-nuva"
+description = "Official ComfyUI V3 custom nodes for Nuva Platform — per-model async T2V, I2V, and Ref2V video generation with native synchronized audio and cancel-on-interrupt."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9.0",
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+]
+
+[project.urls]
+Homepage = "https://platform.nuvalab.ai"
+Repository = "https://github.com/Nuva-Lab/ComfyUI-Nuva"
+Documentation = "https://platform.nuvalab.ai/docs"
+"Bug Tracker" = "https://github.com/Nuva-Lab/ComfyUI-Nuva/issues"
+
+[tool.comfy]
+PublisherId = "nuva-lab"
+DisplayName = "ComfyUI-Nuva"
+Icon = ""
+includes = []
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "module"
+asyncio_default_test_loop_scope = "module"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["N999"]
+"nuva_client/__init__.py" = ["N999"]

@@ -1,0 +1,79 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [80, 120],
+      "size": [320, 320],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0 },
+        { "name": "MASK", "type": "MASK", "links": null }
+      ],
+      "properties": { "Node name for S&R": "LoadImage" },
+      "widgets_values": ["example_reference.png", "image"]
+    },
+    {
+      "id": 2,
+      "type": "NuvaMiniMaxH3Video",
+      "pos": [460, 120],
+      "size": [420, 360],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "name": "ref_images.ref_image_1", "type": "IMAGE", "link": 1 },
+        { "name": "ref_images.ref_image_2", "type": "IMAGE", "link": null },
+        { "name": "ref_audios.ref_audio_1", "type": "AUDIO", "link": null },
+        { "name": "ref_videos.ref_video_1", "type": "VIDEO", "link": null }
+      ],
+      "outputs": [
+        { "name": "video", "type": "VIDEO", "links": [2], "slot_index": 0 },
+        { "name": "video_urls", "type": "STRING", "links": null },
+        { "name": "job_ids", "type": "STRING", "links": null },
+        { "name": "total_cost_usd", "type": "FLOAT", "links": null }
+      ],
+      "properties": { "Node name for S&R": "NuvaMiniMaxH3Video" },
+      "widgets_values": [
+        "Bring the subject from <Picture 1> to life with a smooth slow dolly-in, natural wind movement, subtle golden-hour light shift, and realistic outdoor ambient sound.",
+        "768p",
+        "16:9",
+        6,
+        true,
+        1001,
+        "randomize",
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [940, 120],
+      "size": [320, 260],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        { "name": "video", "type": "VIDEO", "link": 2 }
+      ],
+      "outputs": [],
+      "properties": { "Node name for S&R": "SaveVideo" },
+      "widgets_values": ["video/nuva_i2v", "auto", "auto"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 2, 0, 3, 0, "VIDEO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": { "scale": 1.0, "offset": [0, 0] }
+  },
+  "version": 0.4
+}

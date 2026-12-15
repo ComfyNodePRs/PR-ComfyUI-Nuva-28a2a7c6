@@ -1,0 +1,61 @@
+{
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "NuvaMiniMaxH3Video",
+      "pos": [80, 120],
+      "size": [420, 360],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        { "name": "ref_images.ref_image_1", "type": "IMAGE", "link": null },
+        { "name": "ref_audios.ref_audio_1", "type": "AUDIO", "link": null },
+        { "name": "ref_videos.ref_video_1", "type": "VIDEO", "link": null }
+      ],
+      "outputs": [
+        { "name": "video", "type": "VIDEO", "links": [1], "slot_index": 0 },
+        { "name": "video_urls", "type": "STRING", "links": null },
+        { "name": "job_ids", "type": "STRING", "links": null },
+        { "name": "total_cost_usd", "type": "FLOAT", "links": null }
+      ],
+      "properties": { "Node name for S&R": "NuvaMiniMaxH3Video" },
+      "widgets_values": [
+        "A cinematic tracking shot of a ceramic coffee pour-over on a sunlit wooden counter, steam rising softly, gentle morning cafe ambience and quiet acoustic guitar.",
+        "768p",
+        "16:9",
+        5,
+        true,
+        42,
+        "randomize",
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "type": "SaveVideo",
+      "pos": [560, 120],
+      "size": [320, 260],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "name": "video", "type": "VIDEO", "link": 1 }
+      ],
+      "outputs": [],
+      "properties": { "Node name for S&R": "SaveVideo" },
+      "widgets_values": ["video/nuva_t2v", "auto", "auto"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "VIDEO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": { "scale": 1.0, "offset": [0, 0] }
+  },
+  "version": 0.4
+}
