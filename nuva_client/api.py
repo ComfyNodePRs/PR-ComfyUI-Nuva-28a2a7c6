@@ -29,7 +29,7 @@ from .errors import (
 )
 
 logger = logging.getLogger(__name__)
-CLIENT_USER_AGENT = "ComfyUI-Nuva/0.1.0"
+CLIENT_USER_AGENT = "ComfyUI-Nuva/1.0.0"
 TERMINAL_JOB_STATUSES = frozenset({"completed", "failed", "cancelled", "expired"})
 NON_VIDEO_ROLES = frozenset({"poster", "thumbnail", "audio"})
 INTERRUPT_SLICE_S = 0.25

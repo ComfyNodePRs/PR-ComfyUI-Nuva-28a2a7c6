@@ -171,13 +171,14 @@ def test_pyproject_and_registry_metadata():
     pyproject = tomllib.loads((PACK_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     project = pyproject["project"]
     assert project["name"] == "comfyui-nuva"
-    assert project["version"] == "0.1.0"
+    assert project["version"] == "1.0.0"
     assert "Repository" in project["urls"]
+    assert "Issues" in project["urls"]
 
     comfy = pyproject["tool"]["comfy"]
     assert comfy["PublisherId"] == "nuva-lab"
     assert comfy["DisplayName"] == "ComfyUI-Nuva"
-    assert "Icon" in comfy
+    assert comfy["Icon"].startswith("https://")
     assert "includes" in comfy
 
     assert (PACK_ROOT / "LICENSE").exists()
